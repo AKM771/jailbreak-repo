@@ -10,9 +10,13 @@ iOS 越狱插件源（APT），适用于 iOS 12~14（iPhone 5s 及以上，arm64
 https://akm771.github.io/jailbreak-repo/
 ```
 
-## 包含
-- **越狱杀毒防护** (`com.home.jailbreakav`) — 只读扫描越狱环境：越狱插件 tweak / hosts / APT 源 / App 与 SUID / SSH 端口 / LaunchDaemons
+网页版（含 iOS 版本检测 / 下载 / 反馈邮箱）：
+- https://akm771.github.io/jailbreak-repo/index.html
+- https://akm771.github.io/jailbreak-repo/page.html?pkg=com.home.jailbreakav
 
-## 说明
-- 源由 `_gen_index.py` 生成索引（Packages / Packages.gz / Packages.bz2 / Release）
-- deb 放在 `debs/` 目录
+## 包含
+- **越狱杀毒防护** `com.home.jailbreakav` v1.2 — 只读扫描：系统环境(rootful/rootless 自动适配) / 越狱插件 / 注入框架(frida等) / 已装插件包 / hosts / APT 源 / SUID & App / SSH 端口 / LaunchDaemons / 描述文件 / 可疑临时文件
+- **HeySiri 随时唤醒** `com.home.heysirialways` v1.0 — 让 Hey Siri 不用插电也能用
+
+## 反馈
+邮箱：1431212150@qq.com
