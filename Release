@@ -1,0 +1,13 @@
+Origin: AKM771 Jailbreak Repo
+Label: AKM771 Repo
+Suite: stable
+Version: 1.0
+Codename: ios
+Architectures: iphoneos-arm
+Components: main
+Description: iOS jailbreak apps for iOS 12-14
+
+Packages: af48530d1843e8e82875fb7907d79d082cbedcbb257a00a28db8df5b710b203e 477 Packages
+Packages.gz: 90b887a3b141faba62f7cdcab1e7218de7a6eb8268981d6c9b5786041439881d 405 Packages.gz
+Packages.bz2: a1f3b5b91aff5db717a4f5e6e5e04dcedd3e7ae478a1156267b2ebfcdd080eb7 439 Packages.bz2
+
