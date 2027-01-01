@@ -62,6 +62,15 @@
 (function () {
   // 数据（静态，和 Packages 一致）
   var DATA = {
+    "com.home.ipainstaller": {
+      name: "免签名安装",
+      desc: "免签名安装 IPA：选择本地 .ipa → 解压 Payload/*.app → 安装到设备（优先 LSApplicationWorkspace，失败回退拷贝到 /Applications + uicache）。配合 AppSync Unified 可装未签名 IPA；也可直接填 Filza/文件 App 里的 IPA 路径。",
+      version: "1.0",
+      min: 12.0,
+      max: 14.99,
+      deb: "debs/com.home.ipainstaller_1.0_iphoneos-arm.deb",
+      ipa: "debs/com.home.ipainstaller_1.0_iphoneos-arm.ipa"
+    },
     "com.home.jailbreakav": {
       name: "越狱杀毒防护",
       desc: "只读扫描越狱环境：系统版本适配(rootful/rootless)、越狱插件、注入框架(frida/cycript)、已装插件包、hosts、APT 源、SUID & App、SSH 端口、LaunchDaemons、描述文件、可疑临时文件。",

@@ -13,6 +13,21 @@ Size: 17088
 MD5sum: e10156ff8cfd6d0bb06becb00b4b3fa3
 SHA256: 3b4e61f5c980cc5a1540a9cc469dd3170e0fe4abed1f2a26ee80b55e6743ef2b
 
+Package: com.home.ipainstaller
+Name: 免签名安装
+Version: 1.0
+Architecture: iphoneos-arm
+Description: 免签名安装 IPA：选择本地 .ipa → 解压 Payload/*.app → 安装到 /Applications，配合 AppSync Unified 可装未签名 IPA。反馈 1431212150@qq.com
+Maintainer: AKM771
+Author: AKM771
+Section: Utilities
+Depends: firmware (>= 12.0)
+Installed-Size: 300
+Filename: debs/com.home.ipainstaller_1.0_iphoneos-arm.deb
+Size: 36490
+MD5sum: 9382681d0028e330128ea313a0eb1680
+SHA256: 2f57ca387cdb848c7d789f8ed3750d0817e6674f7673a4e1987902eb604063f1
+
 Package: com.home.jailbreakav
 Name: 越狱杀毒防护
 Version: 1.2
