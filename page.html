@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>插件详情 - AKM771 越狱插件源</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 64px;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: #10131c; color: #e6eaf5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  a.back { color: #7fb0ff; font-size: 13px; text-decoration: none; }
+  h1 { font-size: 22px; margin: 14px 0 4px; }
+  .pkg { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: #7d87a3; }
+  .card {
+    background: #171b27; border: 1px solid #262c3d; border-radius: 10px;
+    padding: 14px 16px; margin: 14px 0;
+  }
+  .card p { font-size: 14px; color: #c3cadd; line-height: 1.6; margin: 6px 0; }
+  .meta { font-size: 12px; color: #8b94ad; margin-top: 8px; }
+  .dev { font-size: 13px; margin: 12px 0; padding: 10px 12px; border-radius: 8px; }
+  .dev.ok { background: #12281d; border: 1px solid #1d4d36; color: #86e8b0; }
+  .dev.bad { background: #2b1a1a; border: 1px solid #552a2a; color: #ff9a9a; }
+  .dev.na { background: #1a1e2b; border: 1px solid #2b3348; color: #a9b3cc; }
+  .btn {
+    display: inline-block; margin: 8px 8px 0 0; padding: 10px 16px; border-radius: 8px;
+    background: #2b5ca8; color: #fff; text-decoration: none; font-size: 14px;
+  }
+  .btn:active { background: #224a8c; }
+  .btn.ghost { background: #262c3d; color: #c9d2e8; }
+  footer {
+    margin-top: 34px; padding-top: 14px; border-top: 1px solid #242a3a;
+    font-size: 12px; color: #8b94ad; text-align: center;
+  }
+  footer a { color: #7fb0ff; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← 返回插件列表</a>
+  <h1 id="title">...</h1>
+  <div class="pkg" id="pkg">...</div>
+  <div id="devbox"></div>
+  <div class="card">
+    <p id="desc">加载中...</p>
+    <div class="meta" id="meta"></div>
+    <div>
+      <a class="btn" id="dl" href="#">下载 .deb</a>
+      <a class="btn ghost" id="dlipa" href="#" style="display:none">下载 .ipa</a>
+    </div>
+  </div>
+  <footer>
+    反馈邮箱：<a href="mailto:1431212150@qq.com">1431212150@qq.com</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // 数据（静态，和 Packages 一致）
+  var DATA = {
+    "com.home.jailbreakav": {
+      name: "越狱杀毒防护",
+      desc: "只读扫描越狱环境：系统版本适配(rootful/rootless)、越狱插件、注入框架(frida/cycript)、已装插件包、hosts、APT 源、SUID & App、SSH 端口、LaunchDaemons、描述文件、可疑临时文件。",
+      version: "1.2",
+      min: 12.0,
+      max: 14.99,
+      deb: "debs/com.home.jailbreakav_1.2_iphoneos-arm.deb",
+      ipa: "debs/com.home.jailbreakav_1.2_iphoneos-arm.ipa"
+    },
+    "com.home.heysirialways": {
+      name: "HeySiri 随时唤醒",
+      desc: "让 Hey Siri 不用插电也能用（iPhone 6 等没有 AOP 芯片的老设备）：hook VTBatteryMonitor 让它永远认为在充电。装完 设置 → HeySiri 随时唤醒 里有开关。",
+      version: "1.0",
+      min: 12.0,
+      max: 14.99,
+      deb: "debs/com.home.heysirialways_1.0_iphoneos-arm.deb",
+      ipa: null
+    }
+  };
+
+  function param(k) {
+    var m = (location.search || "").match(new RegExp("[?&]" + k + "=([^&]+)"));
+    return m ? decodeURIComponent(m[1]) : "";
+  }
+  var pkg = param("pkg") || "com.home.jailbreakav";
+  var d = DATA[pkg] || DATA["com.home.jailbreakav"];
+
+  document.getElementById("title").textContent = d.name;
+  document.getElementById("pkg").textContent = pkg;
+  document.getElementById("desc").textContent = d.desc;
+  document.getElementById("meta").textContent = "v" + d.version + " · 支持 iOS " + d.min + " ~ " + d.max.toFixed(2).replace(/0+$/, "") + " · arm64";
+  document.getElementById("dl").href = d.deb;
+  if (d.ipa) {
+    var a = document.getElementById("dlipa");
+    a.style.display = "inline-block";
+    a.href = d.ipa;
+  }
+
+  // ---- iOS 版本兼容性检测 ----
+  function detectiOS() {
+    var ua = navigator.userAgent || "";
+    var m = ua.match(/OS (\d+)[_.](\d+)/);
+    if (!m) return null;
+    return parseInt(m[1], 10) + "." + m[2];
+  }
+  var iosStr = detectiOS();
+  var dv = document.createElement("div");
+  dv.className = "dev";
+  var btn = document.getElementById("dl");
+  if (!iosStr) {
+    dv.className += " na";
+    dv.textContent = "未检测到 iOS 设备（电脑浏览器？）。该插件要求 iOS " + d.min + " ~ 14。";
+  } else {
+    var v = parseFloat(iosStr);
+    if (v >= d.min && v <= d.max) {
+      dv.className += " ok";
+      dv.textContent = "检测到 iOS " + iosStr + " ✔ 版本兼容，可以安装。";
+    } else {
+      dv.className += " bad";
+      dv.textContent = "检测到 iOS " + iosStr + " ✘ 不兼容（该插件需要 iOS " + d.min + " ~ 14）。仍要继续请自行承担风险。";
+      btn.style.background = "#6b2c2c";
+      btn.textContent = "仍要下载 .deb（不兼容）";
+    }
+  }
+  document.getElementById("devbox").appendChild(dv);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AKM771 越狱插件源</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 64px;
+    font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background: #10131c; color: #e6eaf5;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 6px; }
+  .sub { color: #8b94ad; font-size: 13px; margin-bottom: 20px; }
+  .card {
+    background: #171b27; border: 1px solid #262c3d; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .card h2 { font-size: 16px; margin: 0 0 4px; }
+  .card .pkg { font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: #7d87a3; }
+  .card p { font-size: 13px; color: #b9c1d6; margin: 8px 0 10px; line-height: 1.5; }
+  .meta { font-size: 12px; color: #8b94ad; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; margin-right: 6px; }
+  .badge.ok { background: #143222; color: #6fe3a1; border: 1px solid #1f5a3c; }
+  .badge.bad { background: #3a1b1b; color: #ff8a8a; border: 1px solid #6b2c2c; }
+  .badge.na { background: #262c3d; color: #9aa4bf; border: 1px solid #38405a; }
+  .btn {
+    display: inline-block; margin-top: 10px; padding: 9px 14px; border-radius: 8px;
+    background: #2b5ca8; color: #fff; text-decoration: none; font-size: 13px;
+  }
+  .btn:active { background: #224a8c; }
+  .dev { font-size: 13px; margin: 0 0 16px; padding: 10px 12px; border-radius: 8px; }
+  .dev.ok { background: #12281d; border: 1px solid #1d4d36; color: #86e8b0; }
+  .dev.bad { background: #2b1a1a; border: 1px solid #552a2a; color: #ff9a9a; }
+  .dev.na { background: #1a1e2b; border: 1px solid #2b3348; color: #a9b3cc; }
+  footer {
+    margin-top: 34px; padding-top: 14px; border-top: 1px solid #242a3a;
+    font-size: 12px; color: #8b94ad; text-align: center;
+  }
+  footer a { color: #7fb0ff; }
+  .back { color: #7fb0ff; font-size: 13px; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+  <div id="list-view">
+    <h1>AKM771 越狱插件源</h1>
+    <div class="sub">iOS 12 ~ 14 越狱插件 / 应用（arm64）</div>
+
+    <div id="devbox"></div>
+
+    <div class="card" data-pkg="com.home.jailbreakav">
+      <h2>越狱杀毒防护</h2>
+      <div class="pkg">com.home.jailbreakav</div>
+      <p>只读扫描越狱环境：系统版本适配(rootful/rootless)、越狱插件、注入框架(frida/cycript)、已装插件包、hosts、APT 源、SUID & App、SSH 端口、LaunchDaemons、描述文件、可疑临时文件。</p>
+      <div class="meta">v1.2 · 要求 iOS ≥ 12.0 · arm64</div>
+      <a class="btn" href="page.html?pkg=com.home.jailbreakav">查看详情 / 下载</a>
+    </div>
+
+    <div class="card" data-pkg="com.home.heysirialways">
+      <h2>HeySiri 随时唤醒</h2>
+      <div class="pkg">com.home.heysirialways</div>
+      <p>让 Hey Siri 不用插电也能用（iPhone 6 等没有 AOP 芯片的老设备）。设置里有开关。</p>
+      <div class="meta">v1.0 · 要求 iOS ≥ 12.0 · arm64</div>
+      <a class="btn" href="page.html?pkg=com.home.heysirialways">查看详情 / 下载</a>
+    </div>
+  </div>
+
+  <footer>
+    反馈邮箱：<a id="mail" href="mailto:1431212150@qq.com">1431212150@qq.com</a>
+  </footer>
+</div>
+
+<script>
+(function () {
+  // ---- 检测 iOS 版本 ----
+  function detectiOS() {
+    var ua = navigator.userAgent || "";
+    var m = ua.match(/OS (\d+)[_.](\d+)/);
+    if (!m) return null;
+    return parseInt(m[1], 10) + "." + m[2];
+  }
+  var ios = detectiOS();
+  var dv = document.createElement("div");
+  dv.className = "dev";
+  if (!ios) {
+    dv.className += " na";
+    dv.textContent = "未检测到 iOS 设备（这台是电脑浏览器？）。插件要求 iOS 12 ~ 14。";
+  } else {
+    var major = parseInt(ios.split(".")[0], 10);
+    if (major >= 12 && major <= 14) {
+      dv.className += " ok";
+      dv.textContent = "检测到 iOS " + ios + "：符合要求（iOS 12 ~ 14 全兼容）。";
+    } else if (major > 14 && major < 26) {
+      dv.className += " bad";
+      dv.textContent = "检测到 iOS " + ios + "：本插件按 iOS 12 ~ 14 制作，新系统（iOS 15+）未适配，可能无法使用。";
+    } else if (major >= 26) {
+      dv.className += " bad";
+      dv.textContent = "检测到 iOS " + ios + "：版本过新，未适配。";
+    } else {
+      dv.className += " bad";
+      dv.textContent = "检测到 iOS " + ios + "：版本过低，需要 iOS 12 ~ 14。";
+    }
+  }
+  var box = document.getElementById("devbox");
+  if (box) box.appendChild(dv);
+})();
+</script>
+</body>
+</html>
