@@ -1,6 +1,6 @@
 Package: com.home.jailbreakav
 Name: 越狱杀毒防护
-Version: 1.0
+Version: 1.1
 Architecture: iphoneos-arm
 Description: 越狱环境安全扫描：越狱插件 / hosts / APT源 / SUID / SSH / LaunchDaemons
 Maintainer: AKM771
@@ -8,7 +8,7 @@ Author: AKM771
 Section: Security
 Depends: firmware (>= 12.0)
 Installed-Size: 260
-Filename: debs/com.home.jailbreakav_1.0_iphoneos-arm.deb
-Size: 49646
-MD5sum: 3c3ee0417bc414dc5a983f963081c984
-SHA256: abd9622f094d1f5d1603a46b6d41db9610b1f1847aefd9ac7a4c7e44d3fac268
+Filename: debs/com.home.jailbreakav_1.1_iphoneos-arm.deb
+Size: 49200
+MD5sum: 6b550325c931fcac2f98eebc49ed4c07
+SHA256: 357203d0f4c21fe053507ae5a4876fad37d168b9d9f806b52e33f1cab2e0499f
