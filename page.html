@@ -62,6 +62,15 @@
 (function () {
   // 数据（静态，和 Packages 一致）
   var DATA = {
+    "com.home.oldverdownloader": {
+      name: "老版本下载",
+      desc: "App Store 老版本下载器：在 App 内登录 Apple ID（含两步验证），拉取应用历史版本列表并下载指定版本的 IPA（自动写入 iTunesMetadata.plist 与 sinf）。使用非官方协议，可能导致 Apple 账号被风控，请用小号并自担风险；下载到的 IPA 可用「免签名安装」直接装。",
+      version: "1.0",
+      min: 12.0,
+      max: 14.99,
+      deb: "debs/com.home.oldverdownloader_1.0_iphoneos-arm.deb",
+      ipa: "debs/com.home.oldverdownloader_1.0_iphoneos-arm.ipa"
+    },
     "com.home.ipainstaller": {
       name: "免签名安装",
       desc: "免签名安装 IPA：选择本地 .ipa → 解压 Payload/*.app → 安装到设备（优先 LSApplicationWorkspace，失败回退拷贝到 /Applications + uicache）。配合 AppSync Unified 可装未签名 IPA；也可直接填 Filza/文件 App 里的 IPA 路径。",

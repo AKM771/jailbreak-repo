@@ -42,3 +42,18 @@ Filename: debs/com.home.jailbreakav_1.2_iphoneos-arm.deb
 Size: 54766
 MD5sum: 6539b5e630e9d22ebcd6559c00046546
 SHA256: 266a919b4bd9c25f66ef31b2da2cdbe1066216417bd398f1866b4dd34e653a6b
+
+Package: com.home.oldverdownloader
+Name: 老版本下载
+Version: 1.0
+Architecture: iphoneos-arm
+Description: App Store 老版本下载器：在 App 内登录 Apple ID（含两步验证），拉取应用历史版本列表并下载指定版本的 IPA。使用非官方协议，可能导致 Apple 账号被风控，请用小号并自担风险。反馈 1431212150@qq.com
+Maintainer: AKM771
+Author: AKM771
+Section: Utilities
+Depends: firmware (>= 12.0)
+Installed-Size: 1200
+Filename: debs/com.home.oldverdownloader_1.0_iphoneos-arm.deb
+Size: 262106
+MD5sum: 8b479479e38dc57c296f71b2f1f66cf6
+SHA256: f2f08f1f57408f921c793c332d87916c81c3c56e69ab8846679c2d5751cb36d9
